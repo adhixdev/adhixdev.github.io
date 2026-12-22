@@ -48,7 +48,7 @@ export default function App() {
     <div className="min-h-screen bg-[var(--bg)] text-[var(--fg)] transition-colors duration-300">
         {/* Hero Section */}
         <section className="relative min-h-screen flex items-center justify-center overflow-hidden px-6 md:px-12" data-testid="hero">
-          <div className="relative w-full max-w-4xl mx-auto text-center opacity-0">
+          <div className="relative w-full max-w-4xl mx-auto text-center">
             <motion.div
               className="relative transform transform-gpu"
               style={{transition: "transform 0.2s ease-out"}}
@@ -84,7 +84,7 @@ export default function App() {
         </section>
 
         {/* About Section */}
-        <section id="about" className="px-6 md:px-12 py-20 md:py-32 opacity-0">
+        <section id="about" className="px-6 md:px-12 py-20 md:py-32">
           <div className="max-w-3xl mx-auto text-center">
             <motion.h2
               className="text-4xl md:text-5xl font-bold tracking-tight mb-6 gradient-text"
@@ -121,7 +121,7 @@ export default function App() {
         </section>
 
         {/* Education Section */}
-        <section id="education" className="px-6 md:px-12 py-20 md:py-32 opacity-0">
+        <section id="education" className="px-6 md:px-12 py-20 md:py-32">
           <div className="max-w-3xl mx-auto">
             <motion.h2
               className="text-4xl md:text-5xl font-bold tracking-tight mb-6 gradient-text"
@@ -161,7 +161,7 @@ export default function App() {
         </section>
 
         {/* Professional Focus Section */}
-        <section id="focus" className="px-6 md:px-12 py-20 md:py-32 bg-[var(--bg-elevated)] opacity-0">
+        <section id="focus" className="px-6 md:px-12 py-20 md:py-32 bg-[var(--bg-elevated)]">
           <div className="max-w-2xl mx-auto">
             <motion.h2
               className="text-4xl md:text-5xl font-bold tracking-tight mb-6 gradient-text"
@@ -193,7 +193,7 @@ export default function App() {
         </section>
 
         {/* Projects Section */}
-        <section id="projects" className="px-6 md:px-12 py-24 md:py-32 opacity-0">
+        <section id="projects" className="px-6 md:px-12 py-24 md:py-32">
           <div className="max-w-6xl mx-auto">
             <motion.h2
               className="text-4xl md:text-5xl font-bold tracking-tight mb-8 gradient-text"
@@ -261,7 +261,7 @@ export default function App() {
         </section>
 
         {/* Skills Section */}
-        <section id="skills" className="px-6 md:px-12 py-24 md:py-32 bg-[var(--bg-elevated)] opacity-0">
+        <section id="skills" className="px-6 md:px-12 py-24 md:py-32 bg-[var(--bg-elevated)]">
           <div className="max-w-4xl mx-auto">
             <motion.h2
               className="text-4xl md:text-5xl font-bold tracking-tight mb-12 gradient-text"
@@ -299,7 +299,7 @@ export default function App() {
         </section>
 
         {/* Contact Section */}
-        <section id="contact" className="px-6 md:px-12 py-24 md:py-32 opacity-0">
+        <section id="contact" className="px-6 md:px-12 py-24 md:py-32">
           <div className="max-w-xl mx-auto text-center">
             <motion.h2
               className="text-4xl md:text-5xl font-bold tracking-tight mb-8 gradient-text"
@@ -353,7 +353,7 @@ export default function App() {
         </section>
 
         {/* Footer */}
-        <footer className="px-6 md:px-12 py-8 border-t border-[var(--border)] text-center opacity-0">
+        <footer className="px-6 md:px-12 py-8 border-t border-[var(--border)] text-center">
           <motion.p
             className="text-[var(--muted)]"
             animate={{ opacity: [0, 1], y: [20, 0] }}
