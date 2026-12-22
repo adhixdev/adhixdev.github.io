@@ -1,412 +1,202 @@
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { CheckCircle, Globe, Briefcase, Atom, Music, Palette, Code, GraduationCap } from "lucide-react";
+import { useState } from "react";
+import {
+  ArrowDown, ArrowRight, ArrowUpRight, Github, Linkedin, Mail,
+  Menu, X, Sparkles, Layers3, Workflow, Code2, FlaskConical,
+  GraduationCap, MapPin, Download, ExternalLink
+} from "lucide-react";
 import "./index.css";
 
 const projects = [
   {
-    id: 1,
-    title: "People-Facing Tech Platform",
-    description: "A full-stack web application enabling client interaction and process optimization, built with React, Node.js, and PostgreSQL.",
-    tags: ["React", "Node.js", "PostgreSQL", "Tailwind CSS"],
-    image: "/placeholder.svg?height=400&width=600&text=Platform",
-    github: "#",
-    live: "#",
+    number: "01",
+    type: "PRODUCT · FULL-STACK",
+    title: "DailySpend",
+    subtitle: "A clearer answer to one everyday question: can I afford today?",
+    summary: "A budgeting tool designed around the reality of students managing limited money between paydays.",
+    problem: "Most budgeting tools ask people to categorise every transaction. That can be a barrier when money is already tight and time is limited.",
+    approach: "I built a Flask and SQLite application that estimates a safe daily spending amount from the current balance, remaining overdraft, upcoming income and recurring commitments.",
+    details: ["Flask · Python", "SQLite", "Authentication & session handling", "Recurring payment calculations"],
+    outcome: "A working academic prototype focused on turning a complicated financial picture into one practical daily number. No bank integration or automatic transaction tracking.",
+    icon: Workflow,
+    tone: "mint"
   },
   {
-    id: 2,
-    title: "Operations Dashboard",
-    description: "Interactive dashboard for business analysis and project coordination, featuring real-time data visualization and drag-and-drop workflow builder.",
-    tags: ["React", "D3.js", "TypeScript", "REST API"],
-    image: "/placeholder.svg?height=400&width=600&text=Dashboard",
-    github: "#",
-    live: "#",
+    number: "02",
+    type: "AI · DOCUMENT PROCESSING",
+    title: "Medical Report Summariser",
+    subtitle: "Making dense documents easier to understand.",
+    summary: "An MVP that extracts text from medical PDFs and produces a plain-language summary using a locally run language model.",
+    problem: "Medical reports can be difficult to navigate, especially when important information is buried in long documents or technical language.",
+    approach: "I explored a pipeline using FastAPI and PDF text extraction, with OCR as a fallback and a local Ollama model for summarisation.",
+    details: ["Python · FastAPI", "PyMuPDF · OCR", "Ollama · local LLM", "PDF processing"],
+    outcome: "An exploratory MVP demonstrating document ingestion and AI-assisted summarisation. It is not a diagnostic tool and its output needs human review.",
+    icon: FlaskConical,
+    tone: "lavender"
   },
   {
-    id: 3,
-    title: "Business Analysis Toolkit",
-    description: "A CLI and web tool for extracting insights from academic research, leveraging Python and machine learning for predictive analysis.",
-    tags: ["Python", "scikit-learn", "Pandas", "Streamlit"],
-    image: "/placeholder.svg?height=400&width=600&text=Toolkit",
-    github: "#",
-    live: "#",
+    number: "03",
+    type: "BACKEND · TEAM PROJECT",
+    title: "XLN Case Management",
+    subtitle: "Building structure into a real-world workflow.",
+    summary: "A group software project focused on a case-management API, where I took a team-lead role.",
+    problem: "A case-management workflow needs consistent records and predictable handling of categories and identifiers.",
+    approach: "Our team developed a .NET 9 API. My work included coordinating the group and addressing issues such as duplicate identifiers and category handling.",
+    details: [".NET 9 · C#", "REST API", "Team coordination", "Validation & data integrity"],
+    outcome: "A collaborative academic project that gave me experience translating requirements into API behaviour and coordinating implementation across a team.",
+    icon: Layers3,
+    tone: "blue"
   },
+  {
+    number: "04",
+    type: "MACHINE LEARNING · EXPERIMENT",
+    title: "AI Rock Paper Scissors",
+    subtitle: "Testing how a model learns from visual input.",
+    summary: "A computer-vision experiment comparing a custom CNN approach with transfer learning using ResNet50.",
+    problem: "The challenge was to recognise hand gestures from images and understand how different model approaches behave on a small classification task.",
+    approach: "I used a notebook-based workflow to prepare image data, train models and compare a CNN with a ResNet50-based approach.",
+    details: ["Python", "Convolutional neural networks", "ResNet50", "Google Colab"],
+    outcome: "A learning-focused experiment that helped me explore image classification and compare model architectures.",
+    icon: Code2,
+    tone: "peach"
+  }
 ];
 
-const skills = [
-  { name: "React", prof: 92 },
-  { name: "Tailwind CSS", prof: 85 },
-  { name: "Framer Motion", prof: 78 },
-  { name: "Node.js", prof: 70 },
-  { name: "Python", prof: 80 },
-  { name: "SQL", prof: 88 },
-  { name: "Git", prof: 95 },
+const capabilities = [
+  { title: "Building useful software", text: "Web applications, APIs, data-backed features and practical prototypes.", tags: "Python · Flask · C# · .NET · React · SQL" },
+  { title: "Thinking through quality", text: "Breaking requirements into behaviours, checking edge cases and making systems more dependable.", tags: "Testing mindset · Postman · Validation · Git" },
+  { title: "Connecting people and technology", text: "Communicating clearly, coordinating work and understanding what a user or team actually needs.", tags: "Teamwork · User focus · Project coordination" }
 ];
+
+const journey = [
+  { date: "2026", title: "BSc (Hons) Computer Science", place: "Sheffield Hallam University", text: "Applied software development, architecture, secure software engineering and AI-related project work." },
+  { date: "2025–26", title: "Culture Connect Super Mentor", place: "Sheffield Hallam University", text: "Supported students, helped create welcoming experiences and developed confidence in communication and coordination." },
+  { date: "ONGOING", title: "Learning by building", place: "Independent projects", text: "Exploring practical applications of software, automation and AI — with a focus on solving understandable problems." }
+];
+
+function SectionLabel({ children, number }) {
+  return <div className="section-label"><span>{number}</span><span>{children}</span><i /></div>;
+}
+
+function Project({ project, expanded, onToggle }) {
+  const Icon = project.icon;
+  return (
+    <article className={`project-card ${project.tone} ${expanded ? "is-open" : ""}`}>
+      <div className="project-topline"><span>{project.number} / SELECTED WORK</span><span>{project.type}</span></div>
+      <div className="project-art" aria-hidden="true">
+        <div className="art-grid" />
+        <div className="art-orbit orbit-one" />
+        <div className="art-orbit orbit-two" />
+        <div className="art-core"><Icon size={38} strokeWidth={1.35} /></div>
+        <span className="art-index">{project.number}</span>
+        <span className="art-caption">FIELD NOTES / ADHI</span>
+      </div>
+      <div className="project-copy">
+        <h3>{project.title}</h3>
+        <p className="project-subtitle">{project.subtitle}</p>
+        <p>{project.summary}</p>
+        <div className="tag-row">{project.details.map(tag => <span key={tag}>{tag}</span>)}</div>
+        {expanded && (
+          <div className="project-detail">
+            <div><b>THE PROBLEM</b><p>{project.problem}</p></div>
+            <div><b>MY APPROACH</b><p>{project.approach}</p></div>
+            <div><b>WHAT IT DEMONSTRATES</b><p>{project.outcome}</p></div>
+          </div>
+        )}
+        <button className="text-action" onClick={onToggle} aria-expanded={expanded}>
+          {expanded ? "Close case notes" : "Explore the thinking"} <ArrowUpRight size={16} />
+        </button>
+      </div>
+    </article>
+  );
+}
 
 export default function App() {
+  const [openProject, setOpenProject] = useState(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const closeMenu = () => setMenuOpen(false);
+
   return (
-    <div className="min-h-screen bg-[var(--bg)] text-[var(--fg)] transition-colors duration-300">
-        {/* Hero Section */}
-        <section className="relative min-h-screen flex items-center justify-center overflow-hidden px-6 md:px-12" data-testid="hero">
-          <div className="relative w-full max-w-4xl mx-auto text-center">
-            <motion.div
-              className="relative transform transform-gpu"
-              style={{transition: "transform 0.2s ease-out"}}
-            >
-              <h1 className="text-5xl md:text-6xl font-bold tracking-tight mb-4 gradient-text">
-                Hi, I'm <span className="text-[var(--accent)]">Adithyan Santhakumar</span>
-              </h1>
-              <p className="text-xl md:text-2xl text-[var(--muted)] max-w-xl mx-auto leading-relaxed">
-                Computer Science Graduate | People-Facing Tech & Operations Enthusiast
-              </p>
-            </motion.div>
-          </div>
-
-          {/* CTA Buttons */}
-          <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-3">
-            <motion.a
-              href="#projects"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="inline-flex items-center gap-2 rounded-md px-6 py-3 font-medium transition-all duration-200 bg-[var(--accent)] text-[var(--bg)] shadow-lg shadow-[var(--accent)/20]"
-            >
-              View Projects
-            </motion.a>
-            <motion.a
-              href="mailto:adithyankmr@gmail.com"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="inline-flex items-center gap-2 rounded-md px-6 py-3 font-medium transition-all duration-200 bg-[var(--bg-elevated)] text-[var(--fg)] border border-[var(--border)]"
-            >
-              Contact
-            </motion.a>
-          </div>
-        </section>
-
-        {/* About Section */}
-        <section id="about" className="px-6 md:px-12 py-20 md:py-32">
-          <div className="max-w-3xl mx-auto text-center">
-            <motion.h2
-              className="text-4xl md:text-5xl font-bold tracking-tight mb-6 gradient-text"
-              animate={{ opacity: [0, 1], y: [20, 0] }}
-            >
-              About Me
-            </motion.h2>
-            <motion.p
-              className="text-lg md:text-xl text-[var(--muted)] leading-relaxed"
-              animate={{ opacity: [0, 1], y: [20, 0] }}
-              transition={{ delay: 0.1 }}
-            >
-              Recent Computer Science graduate from Sheffield Hallam University (BSc Hons, 2:1).
-              Bridging technical insight with people-focused tech roles, operations, and business analysis.
-              I build applications that solve real user problems while maintaining clean, maintainable code.
-            </motion.p>
-
-            <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
-              {["linkedin", "github", "email"].map((icon) => (
-                <motion.a
-                  key={icon}
-                  whileHover={{ scale: 1.1, y: -4 }}
-                  className="flex items-center gap-2 rounded-full px-4 py-2 bg-[var(--card)] text-[var(--muted)] border border-[var(--border)] transition-all duration-200"
-                >
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <path d="M16 21v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.5m3.5 4.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Z" />
-                    <path d="M8 12l-4-4 4-4m8 8l4-4-4" />
-                  </svg>
-                  <span className="text-sm font-medium">{icon === "linkedin" ? "LinkedIn" : icon === "github" ? "GitHub" : "Email"}</span>
-                </motion.a>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Education Section */}
-        <section id="education" className="px-6 md:px-12 py-20 md:py-32">
-          <div className="max-w-3xl mx-auto">
-            <motion.h2
-              className="text-4xl md:text-5xl font-bold tracking-tight mb-6 gradient-text"
-              animate={{ opacity: [0, 1], y: [20, 0] }}
-            >
-              Education
-            </motion.h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="p-6 bg-[var(--card)] rounded-2xl border border-[var(--border)]">
-                <motion.div
-                  className="flex items-start gap-3"
-                  animate={{ opacity: [0, 1], x: [20, 0] }}
-                  transition={{ delay: 0.1 }}
-                >
-                  <GraduationCap className="text-[var(--accent)] flex-shrink-0 mt-1" />
-                  <div>
-                    <h3 className="font-bold">BSc Hons Computer Science (2:1)</h3>
-                    <p className="text-[var(--muted)]">Sheffield Hallam University</p>
-                  </div>
-                </motion.div>
-              </div>
-              <div className="p-6 bg-[var(--card)] rounded-2xl border border-[var(--border)]">
-                <motion.div
-                  className="flex items-start gap-3"
-                  animate={{ opacity: [0, 1], x: [20, 0] }}
-                  transition={{ delay: 0.15 }}
-                >
-                  <Atom className="text-[var(--accent)] flex-shrink-0 mt-1" />
-                  <div>
-                    <h3 className="font-bold">A-Levels</h3>
-                    <p className="text-[var(--muted)]">Sheffield College</p>
-                  </div>
-                </motion.div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Professional Focus Section */}
-        <section id="focus" className="px-6 md:px-12 py-20 md:py-32 bg-[var(--bg-elevated)]">
-          <div className="max-w-2xl mx-auto">
-            <motion.h2
-              className="text-4xl md:text-5xl font-bold tracking-tight mb-6 gradient-text"
-              animate={{ opacity: [0, 1], y: [20, 0] }}
-            >
-              Professional Focus
-            </motion.h2>
-            <p className="text-lg md:text-xl text-[var(--muted)] leading-relaxed mb-8">
-              I specialize in building people-facing tech solutions and optimizing business operations.
-              My sweet spot is at the intersection of technical implementation and user experience design.
-            </p>
-            <div className="space-y-3">
-              {["People-facing tech roles and client interaction", "Operations and process optimization", "Business analysis and project coordination", "Leveraging academic background for non-technical business contexts"].map((item, i) => (
-                <motion.div
-                  key={i}
-                  className="flex items-start gap-3 px-4 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] transition-all duration-200"
-                  animate={{
-                    opacity: [0, 1],
-                    y: [20, 0],
-                    transition: { delay: i * 0.05 }
-                  }}
-                >
-                  <Atom className="text-[var(--accent)] flex-shrink-0 mt-0.5" />
-                  <span>{item}</span>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Projects Section */}
-        <section id="projects" className="px-6 md:px-12 py-24 md:py-32">
-          <div className="max-w-6xl mx-auto">
-            <motion.h2
-              className="text-4xl md:text-5xl font-bold tracking-tight mb-8 gradient-text"
-              animate={{ opacity: [0, 1], y: [20, 0] }}
-            >
-              Featured Projects
-            </motion.h2>
-            <p className="text-lg md:text-xl text-[var(--muted)] mb-12 max-w-2xl">
-              Here are some of the projects I've built that best demonstrate my skills in full-stack development,
-              data visualization, and business tooling.
-            </p>
-
-            <motion.div
-              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
-              animate={{ opacity: [0, 1], y: [20, 0] }}
-              transition={{ delay: 0.2 }}
-            >
-              {projects.map((project) => (
-                <motion.a
-                  key={project.id}
-                  href={project.live}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  whileHover={{
-                    transform: "translateY(-8px) scale(1.02)",
-                    boxShadow: "0 20px 40px rgba(0, 212, 170, 0.15)",
-                  }}
-                  className="group relative overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] transition-all duration-500"
-                >
-                  <motion.img
-                    src={project.image}
-                    alt={project.title}
-                    className="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-105"
-                    style={{height: 250}}
-                  />
-                  <div className="p-6">
-                    <h3 className="text-xl font-bold mb-1">{project.title}</h3>
-                    <p className="text-[var(--muted)] line-clamp-2 mb-4">{project.description}</p>
-                    <div className="flex flex-wrap gap-2">
-                      {project.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-sm font-medium bg-[var(--accent)]/10 text-[var(--accent)]"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                  <motion.div
-                    className="absolute top-3 right-3 flex gap-2"
-                    animate={{ opacity: [0, 1], y: [10, 0], transition: { delay: 0.1 } }}
-                  >
-                    <a href={project.github} className="p-2 rounded-md hover:bg-[var(--accent)]/10 transition-colors" aria-label="GitHub repo">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                        <rect x="3" y="3" width="20" height="20" rx="2" ry="2" />
-                        <polygon points="9 9 15 12 9 15" />
-                      </svg>
-                    </a>
-                  </motion.div>
-                </motion.a>
-              ))}
-            </motion.div>
-          </div>
-        </section>
-
-        {/* Skills Section */}
-        <section id="skills" className="px-6 md:px-12 py-24 md:py-32 bg-[var(--bg-elevated)]">
-          <div className="max-w-4xl mx-auto">
-            <motion.h2
-              className="text-4xl md:text-5xl font-bold tracking-tight mb-12 gradient-text"
-              animate={{ opacity: [0, 1], y: [20, 0] }}
-            >
-              Skills
-            </motion.h2>
-
-            <motion.div
-              className="grid grid-cols-2 gap-6"
-              animate={{ opacity: [0, 1], y: [20, 0] }}
-              transition={{ delay: 0.1 }}
-            >
-              {skills.map((skill) => (
-                <motion.div
-                  key={skill.name}
-                  className="flex flex-col gap-3"
-                  animate={{ opacity: [0, 1], x: [20, 0] }}
-                  transition={{ delay: 0.15 }}
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm font-medium text-[var(--muted)]">{skill.name}</span>
-                    <span className="text-sm font-bold" style={{color: 'var(--accent)'}}>{skill.prof}%</span>
-                  </div>
-                  <div className="w-full bg-[var(--border)] rounded-full h-2 overflow-hidden">
-                    <div
-                      className="h-full bg-[var(--accent)] rounded-full transition-width duration-1.5"
-                      style={{width: `${skill.prof}%`}}
-                    />
-                  </div>
-                </motion.div>
-              ))}
-            </motion.div>
-          </div>
-        </section>
-
-        {/* Contact Section */}
-        <section id="contact" className="px-6 md:px-12 py-24 md:py-32">
-          <div className="max-w-xl mx-auto text-center">
-            <motion.h2
-              className="text-4xl md:text-5xl font-bold tracking-tight mb-8 gradient-text"
-              animate={{ opacity: [0, 1], y: [20, 0] }}
-            >
-              Contact
-            </motion.h2>
-            <p className="text-lg md:text-xl text-[var(--muted)] mb-12 max-w-2xl mx-auto">
-              Ready to collaborate or just say hi? I'd love to hear about your next project or opportunity.
-            </p>
-
-            <form className="space-y-4 max-w-md mx-auto">
-              {["name", "email", "message"].map((field, i) => (
-                <motion.div
-                  key={field}
-                  animate={{ opacity: [0, 1], y: [20, 0] }}
-                  transition={{ delay: i * 0.05 }}
-                >
-                  {field === "name" && (
-                    <input
-                      type="text"
-                      placeholder="Your Name"
-                      className="w-full rounded-lg px-4 py-3 bg-[var(--card)] border border-[var(--border)] text-[var(--fg)] placeholder-[var(--muted)] transition-colors focus:border-[var(--accent)] focus:outline-none"
-                    />
-                  )}
-                  {field === "email" && (
-                    <input
-                      type="email"
-                      placeholder="Your Email"
-                      className="w-full rounded-lg px-4 py-3 bg-[var(--card)] border border-[var(--border)] text-[var(--fg)] placeholder-[var(--muted)] transition-colors focus:border-[var(--accent)] focus:outline-none"
-                    />
-                  )}
-                  {field === "message" && (
-                    <textarea
-                      rows={4}
-                      placeholder="Your Message"
-                      className="w-full rounded-lg px-4 py-3 bg-[var(--card)] border border-[var(--border)] text-[var(--fg)] placeholder-[var(--muted)] transition-colors focus:border-[var(--accent)] focus:outline-none resize-none"
-                    />
-                  )}
-                </motion.div>
-              ))}
-              <motion.button
-                type="submit"
-                className="w-full rounded-md px-6 py-3 font-medium transition-all duration-200 bg-[var(--accent)] text-[var(--bg)] hover:bg-[var(--accent-hover)] focus:outline-none focus:ring-2 focus-ring-[var(--accent)] focus:ring-offset-2"
-                whileHover={{ scale: 1.02 }}
-              >
-                Send Message
-              </motion.button>
-            </form>
-          </div>
-        </section>
-
-        {/* Footer */}
-        <footer className="px-6 md:px-12 py-8 border-t border-[var(--border)] text-center">
-          <motion.p
-            className="text-[var(--muted)]"
-            animate={{ opacity: [0, 1], y: [20, 0] }}
-            transition={{ delay: 0.2 }}
-          >
-            © {new Date().getFullYear()} Adithyan Santhakumar. All rights reserved.
-          </motion.p>
-        </footer>
-
-        {/* Navigation */}
-        <nav className="fixed top-0 left-0 right-0 z-50 px-6 md:px-12 h-16 bg-[var(--bg)]/80 backdrop-blur-md transition-colors duration-300">
-          <div className="max-w-7xl mx-auto flex items-center justify-between">
-            <motion.h1
-              className="font-bold text-xl tracking-widest uppercase text-[var(--accent)]"
-              animate={{ y: [20, 0], opacity: [0, 1] }}
-            >
-              Adithyan
-            </motion.h1>
-            <motion.div
-              className="hidden md:flex items-center gap-8"
-              animate={{ y: [20, 0], opacity: [0, 1] }}
-            >
-              <motion.a
-                href="#about"
-                className="text-sm font-medium text-[var(--muted)] hover:text-[var(--accent)] transition-colors"
-                whileHover={{ y: -2 }}
-              >
-                About
-              </motion.a>
-              <motion.a
-                href="#projects"
-                className="text-sm font-medium text-[var(--muted)] hover:text-[var(--accent)] transition-colors"
-                whileHover={{ y: -2 }}
-              >
-                Projects
-              </motion.a>
-              <motion.a
-                href="#skills"
-                className="text-sm font-medium text-[var(--muted)] hover:text-[var(--accent)] transition-colors"
-                whileHover={{ y: -2 }}
-              >
-                Skills
-              </motion.a>
-              <motion.a
-                href="#contact"
-                className="text-sm font-medium text-[var(--muted)] hover:text-[var(--accent)] transition-colors"
-                whileHover={{ y: -2 }}
-              >
-                Contact
-              </motion.a>
-            </motion.div>
-          </div>
+    <main>
+      <header className="site-header">
+        <a className="wordmark" href="#top" onClick={closeMenu}>A<span>.</span></a>
+        <nav className={menuOpen ? "nav-open" : ""} aria-label="Main navigation">
+          <a href="#work" onClick={closeMenu}>Selected work <span>01</span></a>
+          <a href="#approach" onClick={closeMenu}>What I bring <span>02</span></a>
+          <a href="#about" onClick={closeMenu}>About <span>03</span></a>
+          <a className="nav-contact" href="#contact" onClick={closeMenu}>Let's talk <ArrowUpRight size={15} /></a>
         </nav>
-    </div>
+        <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close menu" : "Open menu"}>{menuOpen ? <X /> : <Menu />}</button>
+      </header>
+
+      <section className="hero" id="top">
+        <div className="hero-noise" />
+        <div className="hero-inner">
+          <div className="eyebrow"><span className="status-dot" /> OPEN TO THE RIGHT OPPORTUNITY <span className="eyebrow-line" /></div>
+          <p className="hero-kicker">HELLO, I'M ADITHYAN SANTHAKUMAR</p>
+          <h1>I make technology<br /><em>make sense.</em></h1>
+          <div className="hero-bottom">
+            <p className="hero-intro">A Computer Science graduate interested in the space between software, people and practical problem-solving. I like turning complicated requirements into clear, useful experiences.</p>
+            <a className="round-link" href="#work" aria-label="Explore selected work"><ArrowDown size={21} /></a>
+          </div>
+          <div className="hero-meta"><span>BASED IN SHEFFIELD, UK</span><span>SOFTWARE · PRODUCT · QUALITY</span><span>SCROLL TO EXPLORE ↓</span></div>
+        </div>
+        <div className="hero-side-note">A PORTFOLIO IN PROGRESS — ALWAYS LEARNING</div>
+      </section>
+
+      <section className="intro-strip">
+        <div className="strip-mark"><Sparkles size={18} /></div>
+        <p>Curious by default. <strong>Practical by design.</strong> Interested in work that makes a difference to the person using it.</p>
+      </section>
+
+      <section className="work-section section-wrap" id="work">
+        <SectionLabel number="01">SELECTED WORK</SectionLabel>
+        <div className="section-heading-row">
+          <div><p className="overline">A FEW THINGS I'VE MADE</p><h2>Ideas, meet<br /><em>implementation.</em></h2></div>
+          <p className="section-aside">Different problems. Different tools. One common thread: understand the need, build thoughtfully, keep learning.</p>
+        </div>
+        <div className="projects-grid">
+          {projects.map(project => <Project key={project.number} project={project} expanded={openProject === project.number} onToggle={() => setOpenProject(openProject === project.number ? null : project.number)} />)}
+        </div>
+      </section>
+
+      <section className="approach-section" id="approach">
+        <div className="section-wrap">
+          <SectionLabel number="02">WHAT I BRING</SectionLabel>
+          <div className="approach-heading"><p className="overline">MORE THAN A LIST OF LANGUAGES</p><h2>Good work happens<br />at the <em>intersection.</em></h2></div>
+          <div className="capability-list">
+            {capabilities.map((item, i) => (
+              <article className="capability" key={item.title}>
+                <span className="cap-number">0{i + 1}</span><div><h3>{item.title}</h3><p>{item.text}</p><small>{item.tags}</small></div><ArrowUpRight className="cap-arrow" />
+              </article>
+            ))}
+          </div>
+          <div className="toolbox"><span className="overline">TOOLS I'VE WORKED WITH</span><div className="tool-list"><span>Python</span><span>Flask</span><span>C# / .NET</span><span>JavaScript</span><span>React</span><span>HTML / CSS</span><span>SQL / SQLite</span><span>Git & GitHub</span><span>Postman</span><span>Ollama</span></div><p className="tool-note">A snapshot of tools used across projects and coursework — not a claim of equal depth in every technology.</p></div>
+        </div>
+      </section>
+
+      <section className="about-section section-wrap" id="about">
+        <SectionLabel number="03">A LITTLE CONTEXT</SectionLabel>
+        <div className="about-layout">
+          <div className="about-lead"><p className="overline">THE PERSON BEHIND THE SCREEN</p><h2>Technical curiosity.<br /><em>Human perspective.</em></h2></div>
+          <div className="about-copy"><p className="about-large">I’m Adhi — a Computer Science graduate based in Sheffield.</p><p>My interests sit across software development, quality, product thinking and the way technology supports people. I enjoy understanding the reason behind a feature, not just writing the code that makes it work.</p><p>Alongside university projects, mentoring and student-facing roles helped me become a more confident communicator and collaborator. I bring that people-first mindset into technical work.</p><div className="location-line"><MapPin size={16} /> SHEFFIELD, UNITED KINGDOM</div></div>
+        </div>
+        <div className="timeline">
+          {journey.map((item, i) => <div className="timeline-item" key={item.title}><span className="timeline-date">{item.date}</span><div><h3>{item.title}</h3><span className="timeline-place">{item.place}</span><p>{item.text}</p></div><span className="timeline-index">0{i + 1}</span></div>)}
+        </div>
+      </section>
+
+      <section className="contact-section" id="contact">
+        <div className="contact-inner">
+          <SectionLabel number="04">THE NEXT CHAPTER</SectionLabel>
+          <p className="overline">HAVE A GOOD PROBLEM TO SOLVE?</p>
+          <h2>Let's make<br /><em>something useful.</em></h2>
+          <p className="contact-copy">I'm interested in opportunities where I can contribute, keep learning and work with people who care about doing things well.</p>
+          <a className="contact-cta" href="mailto:adithyankmr@gmail.com">Start a conversation <ArrowUpRight size={19} /></a>
+          <div className="contact-details"><a href="mailto:adithyankmr@gmail.com"><Mail size={16} /> adithyankmr@gmail.com</a><a href="https://github.com/adhixdev" target="_blank" rel="noreferrer"><Github size={16} /> GitHub <ExternalLink size={12} /></a><a href="https://www.linkedin.com/" target="_blank" rel="noreferrer"><Linkedin size={16} /> LinkedIn <ExternalLink size={12} /></a></div>
+        </div>
+      </section>
+
+      <footer className="site-footer"><a className="wordmark" href="#top">A<span>.</span></a><span>DESIGNED TO BE EXPLORED. BUILT TO BE USEFUL.</span><span>© {new Date().getFullYear()} ADITHYAN SANTHAKUMAR</span><a href="#top">BACK TO TOP ↑</a></footer>
+    </main>
   );
 }
