@@ -1,6 +1,6 @@
 import { useState } from "react";
 import {
-  ArrowDown, ArrowRight, ArrowUpRight, Github, Linkedin, Mail,
+  ArrowDown, ArrowUpRight, Mail,
   Menu, X, Sparkles, Layers3, Workflow, Code2, FlaskConical,
   GraduationCap, MapPin, Download, ExternalLink
 } from "lucide-react";
@@ -192,7 +192,7 @@ export default function App() {
           <h2>Let's make<br /><em>something useful.</em></h2>
           <p className="contact-copy">I'm interested in opportunities where I can contribute, keep learning and work with people who care about doing things well.</p>
           <a className="contact-cta" href="mailto:adithyankmr@gmail.com">Start a conversation <ArrowUpRight size={19} /></a>
-          <div className="contact-details"><a href="mailto:adithyankmr@gmail.com"><Mail size={16} /> adithyankmr@gmail.com</a><a href="https://github.com/adhixdev" target="_blank" rel="noreferrer"><Github size={16} /> GitHub <ExternalLink size={12} /></a><a href="https://www.linkedin.com/" target="_blank" rel="noreferrer"><Linkedin size={16} /> LinkedIn <ExternalLink size={12} /></a></div>
+          <div className="contact-details"><a href="mailto:adithyankmr@gmail.com"><Mail size={16} /> adithyankmr@gmail.com</a><a href="https://github.com/adhixdev" target="_blank" rel="noreferrer"><Code2 size={16} /> GitHub <ExternalLink size={12} /></a><a href="https://www.linkedin.com/" target="_blank" rel="noreferrer"><ExternalLink size={16} /> LinkedIn <ExternalLink size={12} /></a></div>
         </div>
       </section>
 
