@@ -344,7 +344,7 @@ export default function App() {
               <motion.button
                 type="submit"
                 className="w-full rounded-md px-6 py-3 font-medium transition-all duration-200 bg-[var(--accent)] text-[var(--bg)] hover:bg-[var(--accent-hover)] focus:outline-none focus:ring-2 focus-ring-[var(--accent)] focus:ring-offset-2"
-                animate={{ whileHover: { scale: 1.02 } }}
+                whileHover={{ scale: 1.02 }}
               >
                 Send Message
               </motion.button>
