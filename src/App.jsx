@@ -45,8 +45,7 @@ const skills = [
 
 export default function App() {
   return (
-    <html lang="en" data-mode="light" className="min-h-screen">
-      <body className="min-h-screen bg-[var(--bg)] text-[var(--fg)] transition-colors duration-300">
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--fg)] transition-colors duration-300">
         {/* Hero Section */}
         <section className="relative min-h-screen flex items-center justify-center overflow-hidden px-6 md:px-12" data-testid="hero">
           <div className="relative w-full max-w-4xl mx-auto text-center opacity-0">
@@ -408,7 +407,6 @@ export default function App() {
             </motion.div>
           </div>
         </nav>
-      </body>
-    </html>
+    </div>
   );
 }
