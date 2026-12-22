@@ -1,14 +1,86 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#20251f" />
-    <meta name="description" content="Adithyan Santhakumar — Computer Science graduate interested in software, product thinking and practical problem-solving." />
-    <title>Adithyan Santhakumar — Software, People & Ideas</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#131210">
+<meta name="description" content="Adithyan Santhakumar — Computer Science graduate, communicator, mentor and people-focused problem solver based in Sheffield.">
+<title>Adithyan Santhakumar | The Human Side of Technology</title>
+<link rel="stylesheet" href="/src/index.css">
+<script type="module" src="/src/cinema.js"></script>
+</head>
+<body>
+<a class="skip" href="#recruiter">Skip to recruiter summary</a>
+<header class="header" id="top">
+<a class="brand" href="#top" aria-label="Adithyan Santhakumar, home"><span class="brand-mark">A<span>.</span></span><span>ADITHYAN<br><small>SANTHAKUMAR</small></span></a>
+<nav aria-label="Main navigation"><a href="#story">The story</a><a href="#recruiter">Recruiter view</a><a class="nav-contact" href="#contact">Let's talk <span aria-hidden="true">↗</span></a></nav>
+</header>
+<main>
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-art" aria-hidden="true"></div><div class="hero-shade"></div>
+  <div class="hero-inner">
+    <p class="micro hero-eyebrow"><span class="status-dot"></span> SHEFFIELD, UK · OPEN TO GRADUATE ROLES</p>
+    <p class="hero-name">ADITHYAN SANTHAKUMAR</p>
+    <h1 id="hero-title">The human side<br><em>of technology.</em></h1>
+    <p class="hero-description">A Computer Science graduate who connects people, systems and ideas. Plot twist: the people are my favourite part.</p>
+    <div class="hero-actions">
+      <button type="button" class="button primary" id="play"><span class="play-icon" aria-hidden="true"></span> Play the trailer <small>30 sec</small></button>
+      <a class="button secondary" href="#recruiter">Recruiter quick view <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+  <div class="hero-foot"><span>LEADERSHIP <i></i> COMMUNICATION <i></i> OPERATIONS</span><a href="#story" aria-label="Scroll to my story">SCROLL FOR THE STORY <span aria-hidden="true">↓</span></a></div>
+</section>
+<section id="story" class="section story-section">
+  <div class="section-head"><div><p class="micro eyebrow">THE STORY SO FAR</p><h2>Same person.<br><em>Different scenes.</em></h2></div><p>From university stages to night shifts, the thread running through my work is simple: understand people, make things clearer, and help things run better.</p></div>
+  <div class="scene-tabs" role="tablist" aria-label="Career chapters">
+    <button role="tab" aria-selected="true" aria-controls="scene-1" id="tab-1" data-scene="0"><span>01</span><strong>The stage</strong><small>Leadership & communication</small></button>
+    <button role="tab" aria-selected="false" aria-controls="scene-2" id="tab-2" data-scene="1" tabindex="-1"><span>02</span><strong>The classroom</strong><small>Training & teaching</small></button>
+    <button role="tab" aria-selected="false" aria-controls="scene-3" id="tab-3" data-scene="2" tabindex="-1"><span>03</span><strong>The night shift</strong><small>Operations & resilience</small></button>
+    <button role="tab" aria-selected="false" aria-controls="scene-4" id="tab-4" data-scene="3" tabindex="-1"><span>04</span><strong>The human factor</strong><small>Care & frontline support</small></button>
+  </div>
+  <div class="scene-panel" role="tabpanel" id="scene-1" aria-labelledby="tab-1">
+    <div class="scene-visual stage"><div class="scene-frame"><span class="micro">THE STAGE / 01</span><div class="stage-light"></div><div class="mic"><i></i><b></b></div><div class="scene-caption">"Make people feel<br>like they belong."</div></div></div>
+    <div class="scene-info"><span class="micro eyebrow">JUN 2024 – 2026 · SHEFFIELD HALLAM UNIVERSITY</span><h3>A room full of strangers.<br>A reason to connect.</h3><p>As an International Student Ambassador and Super Mentor, I welcomed incoming international students, supported peer mentors and helped lead university orientations, trips and major campus events.</p><ul><li>Public speaking and event hosting</li><li>Peer mentor coordination and cross-cultural support</li><li>Culture Connect, GoGlobal celebrations and SHU Fest</li></ul><div class="scene-takeaway"><span>What I bring to work</span><strong>Confidence in the room, care for the people in it.</strong></div></div>
+  </div>
+  <div class="scene-panel" role="tabpanel" id="scene-2" aria-labelledby="tab-2" hidden>
+    <div class="scene-visual classroom"><div class="scene-frame"><span class="micro">THE CLASSROOM / 02</span><div class="whiteboard"><div>COMPLEX <span>→</span> CLEAR</div><p>Listen.</p><p>Explain.</p><p class="underlined">Try it together.</p></div><div class="scene-caption">"No jargon required."</div></div></div>
+    <div class="scene-info"><span class="micro eyebrow">SEP 2026 – PRESENT · PRIVATE TUTORING</span><h3>Good explanations<br>change everything.</h3><p>I deliver one-to-one conversational English lessons for students and working professionals, adapting visual resources and speaking exercises to individual needs.</p><ul><li>Structured, learner-centred video sessions</li><li>Visual grammar notes and interactive whiteboards</li><li>Clear explanations, active listening and tailored feedback</li></ul><div class="scene-takeaway"><span>What I bring to work</span><strong>Helping users understand and confidently adopt new systems.</strong></div></div>
+  </div>
+  <div class="scene-panel" role="tabpanel" id="scene-3" aria-labelledby="tab-3" hidden>
+    <div class="scene-visual operations"><div class="scene-frame"><span class="micro">THE NIGHT SHIFT / 03</span><div class="process"><div>OBSERVE</div><i>↓</i><div>SIMPLIFY</div><i>↓</i><div>PROPOSE</div></div><div class="scene-caption">"There has to be<br>a clearer way."</div></div></div>
+    <div class="scene-info"><span class="micro eyebrow">AUG 2026 – PRESENT · AMAZON LBA4, DONCASTER</span><h3>Behind every process<br>are real people.</h3><p>In a fast-paced fulfilment centre, I work within accuracy, safety and productivity expectations. I also look for practical improvements to how teams work.</p><ul><li>Process-driven logistics and long night shifts</li><li>Submitted a workflow proposal through A to Z My Voice</li><li>Recommended standardised Alpha / Beta labels for shift break patterns</li></ul><div class="scene-takeaway"><span>What I bring to work</span><strong>Operational awareness and a practical improvement mindset.</strong></div></div>
+  </div>
+  <div class="scene-panel" role="tabpanel" id="scene-4" aria-labelledby="tab-4" hidden>
+    <div class="scene-visual human"><div class="scene-frame"><span class="micro">THE HUMAN FACTOR / 04</span><div class="pulse"><div class="pulse-ring"></div><span>LISTEN<br>FIRST.</span></div><div class="scene-caption">"Calm is a skill."</div></div></div>
+    <div class="scene-info"><span class="micro eyebrow">2023 – 2026 · CARE & FRONTLINE SERVICE</span><h3>When things get busy,<br>stay human.</h3><p>As a Care Assistant at Easy Kare Ltd (May 2024–September 2026), I provided person-centred care on 12-hour night shifts. Earlier, event security and front-of-house work (November 2023–May 2024) built my frontline communication skills.</p><ul><li>Empathy, resilience and calm judgment</li><li>Customer service, crowd safety and access control</li><li>Conflict resolution and clear communication under pressure</li></ul><div class="scene-takeaway"><span>What I bring to work</span><strong>Reliable, patient support when people need it most.</strong></div></div>
+  </div>
+  <div class="scene-controls"><span id="scene-counter" class="micro">SCENE 01 / 04</span><div><button type="button" id="prev-scene" aria-label="Previous scene">←</button><button type="button" id="next-scene" aria-label="Next scene">→</button></div></div>
+</section>
+<section id="recruiter" class="section recruiter">
+  <div class="section-head"><div><p class="micro eyebrow">THE RECRUITER CUT</p><h2>Short on time?<br><em>Here's the good part.</em></h2></div><p>I'm looking for a graduate or entry-level role where I can combine technical understanding with communication, customer support, training and operations.</p></div>
+  <div class="recruiter-grid">
+    <article class="credential"><p class="micro">EDUCATION</p><div class="degree">2:1<span> HONS</span></div><h3>BSc Computer Science</h3><p>Sheffield Hallam University · July 2026</p><p class="credential-detail">Systems literacy, analytical thinking and structured technical communication.</p><div class="awards" aria-label="Hallam Bronze, Silver and Gold Awards"><span class="medal bronze">Bronze</span><span class="medal silver">Silver</span><span class="medal gold">Gold</span></div><small>Hallam Awards · Leadership, mentoring & community contribution</small></article>
+    <div class="role-picker"><p class="micro">WHERE I FIT</p><h3>Choose your team.</h3><p>See how my experience connects to the role you're hiring for.</p><div class="role-buttons" role="group" aria-label="Choose a career area"><button aria-pressed="true" data-role="consulting">Consulting & analysis</button><button aria-pressed="false" data-role="support">IT support & adoption</button><button aria-pressed="false" data-role="accounts">Customer & accounts</button><button aria-pressed="false" data-role="operations">Operations</button></div><div id="role-match" class="role-match" aria-live="polite"><h4>Graduate Technology Consultant / Business Analyst</h4><p>Systems literacy from my degree, cross-cultural communication from mentoring and practical workflow improvement from Amazon.</p></div></div>
+  </div>
+  <div class="strengths"><article><span>01</span><h3>People first.</h3><p>Public speaking, mentoring, customer support and active listening.</p></article><article><span>02</span><h3>Clarity over jargon.</h3><p>Technical communication, visual teaching, hardware/OS troubleshooting and digital documentation.</p></article><article><span>03</span><h3>Make work better.</h3><p>Team coordination, process awareness, analytical problem-solving and workflow optimisation.</p></article></div>
+  <div class="summary-actions"><button class="button outline" id="print-profile" type="button">Print / save recruiter summary <span>↓</span></button><a href="#contact" class="button primary dark-text">Get in touch <span>↗</span></a></div>
+</section>
+<section class="creative section">
+  <div class="creative-image" aria-hidden="true"><div class="clapper"><div class="clapper-top"></div><div class="clapper-info"><span>ELIXIR PRODUCTIONS</span><strong>TAKE<br>THE SHOT.</strong><div><span>STORY</span><span>EDIT</span><span>DIRECT</span></div></div></div></div>
+  <div class="creative-content"><p class="micro eyebrow">BEHIND THE SCENES</p><h2>Creativity isn't<br>just a hobby.</h2><p>I enjoy independent short-film production and editing through Elixir Productions. Film reminds me to think about perspective, timing and the audience — the same things that make communication work.</p><p class="creative-quip">My favourite special effect? A complicated idea suddenly making sense.</p></div>
+</section>
+<section id="contact" class="section contact">
+  <p class="micro eyebrow">THE NEXT CHAPTER</p><h2>Let's make something<br><em>work better.</em></h2><p>If you're building a team that needs people skills, technical understanding and a practical mindset, I'd love to talk.</p><a class="email-link" href="mailto:adithyankmr@gmail.com">adithyankmr@gmail.com <span aria-hidden="true">↗</span></a><div class="contact-foot"><span>ADITHYAN SANTHAKUMAR · SHEFFIELD, UK</span><a href="#top">Back to opening credits ↑</a></div>
+</section>
+</main>
+<dialog id="trailer" aria-labelledby="trailer-title">
+  <div class="trailer-shell">
+  <div class="trailer-top"><span class="micro" id="trailer-title">ADHI / THE TRAILER</span><button id="close-trailer" type="button" aria-label="Close trailer">✕</button></div>
+  <div class="trailer-screen" data-tone="intro"><div class="trailer-art"></div><div class="trailer-text" aria-live="polite"><p id="trailer-kicker" class="micro">THE OPENING</p><h2 id="trailer-line">The human side of technology.</h2><p id="trailer-detail">Adithyan Santhakumar · Computer Science graduate · Sheffield</p></div></div>
+  <div class="trailer-progress" role="progressbar" aria-label="Trailer progress" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0"><div id="progress-fill"></div></div>
+  <div class="trailer-bottom"><div class="trailer-control"><button type="button" id="trailer-prev" aria-label="Previous trailer chapter">←</button><button type="button" id="trailer-toggle">Pause</button><button type="button" id="trailer-next" aria-label="Next trailer chapter">→</button></div><span id="timecode" class="micro">00:00 / 00:30</span><a href="#recruiter" id="trailer-skip">Recruiter view ↗</a></div>
+  </div>
+</dialog>
+<noscript><style>.scene-panel[hidden]{display:grid!important}.scene-tabs,.scene-controls,#play,#print-profile,.role-buttons{display:none!important}</style></noscript>
+</body>
 </html>
